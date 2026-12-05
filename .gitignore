@@ -73,3 +73,6 @@ tmp
 .vscode/launch.json
 .vscode/tasks.json
 .vscode/t6 IoT.code-profile
+public/css/t6.min.css
+public/css/t6app.min.css
+t6BuildVersion.json
