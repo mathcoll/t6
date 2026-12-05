@@ -730,7 +730,7 @@ router.post("/authenticate", function (req, res) {
 						}
 						var token = jsonwebtoken.sign(payload, jwtsettings.secret, { expiresIn: jwtsettings.expiresInSeconds });
 		
-						var refreshPayload = crypto.randomBytes(40).toString("hex");
+						var refreshPayload = nodeCrypto.randomBytes(40).toString("hex");
 						var refreshTokenExp = moment().add(jwtsettings.refreshExpiresInSeconds, "seconds").format("x");
 						let t = {
 								user_id: user.id,
@@ -835,7 +835,7 @@ router.post("/authenticate", function (req, res) {
 			}
 			let token = jsonwebtoken.sign(payload, jwtsettings.secret, { expiresIn: jwtsettings.expiresInSeconds });
 
-			let refreshPayload = crypto.randomBytes(40).toString("hex");
+			let refreshPayload = nodeCrypto.randomBytes(40).toString("hex");
 			let refreshTokenExp = moment().add(jwtsettings.refreshExpiresInSeconds, "seconds").format("x");
 
 			let agent = useragent.parse(req.headers["user-agent"]);
@@ -917,7 +917,7 @@ router.post("/authenticate", function (req, res) {
 				payload.data = undefined;
 			}
 			let token = jsonwebtoken.sign(payload, jwtsettings.secret, { expiresIn: jwtsettings.expiresInSeconds });
-			let refreshPayload = crypto.randomBytes(40).toString("hex");
+			let refreshPayload = nodeCrypto.randomBytes(40).toString("hex");
 			let refreshTokenExp = moment().add(jwtsettings.refreshExpiresInSeconds, "seconds").format("x");
 
 			let agent = useragent.parse(req.headers["user-agent"]);
@@ -1040,7 +1040,7 @@ router.post("/refresh", function (req, res) {
 
 			// Add the refresh token to the list
 			tokens	= db_tokens.getCollection("tokens");
-			var refreshPayload = user.id + "." + crypto.randomBytes(40).toString("hex");
+			var refreshPayload = user.id + "." + nodeCrypto.randomBytes(40).toString("hex");
 			var refreshTokenExp = moment().add(jwtsettings.refreshExpiresInSeconds, "seconds").format("x");
 			tokens.insert({ user_id: user.id, refreshToken: refreshPayload, expiration: refreshTokenExp, });
 			t6events.addAudit("t6App", "POST_refresh", user.id, user.id);

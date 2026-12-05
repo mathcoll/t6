@@ -5,9 +5,9 @@ var Rule = require("json-rules-engine").Rule;
 
 function cryptPayload(payload, sender, encoding) {
 	if ( sender && sender.secret_key_crypt ) {
-		let iv = crypto.randomBytes(16);
+		let iv = nodeCrypto.randomBytes(16);
 		// sender.secret_key_crypt must be 256 bytes (32 characters)
-		let cipher = crypto.createCipheriv(algorithm, Buffer.from(sender.secret_key_crypt, "hex"), iv);
+		let cipher = nodeCrypto.createCipheriv(algorithm, Buffer.from(sender.secret_key_crypt, "hex"), iv);
 		let encrypted = cipher.update(payload);
 		encrypted = Buffer.concat([encrypted, cipher.final()]);
 		return iv.toString("hex") + ":" + encrypted.toString("hex");

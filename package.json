@@ -48,9 +48,11 @@
     "camel-case": "^5.0.0",
     "canvas": "^2.11.2",
     "change-case": "^4.1.2",
+    "colors": "^1.4.0",
     "compression": "^1.7.5",
     "connect-timeout": "^1.9.0",
     "cookie-parser": "^1.4.7",
+    "crypto": "^1.0.1",
     "cssstyle": "^4.0.1",
     "d3-node": "^3.0.0",
     "d3node-barchart": "^0.1.1",
@@ -139,5 +141,18 @@
     "uglify-js": "github:mishoo/UglifyJS2#harmony",
     "uglify-js-es6": "^2.8.9"
   },
-  "snyk": true
+  "snyk": true,
+  "allowScripts": {
+    "bcrypt@5.1.1": true,
+    "snyk@1.1309.1": true,
+    "canvas@2.11.2": true,
+    "core-js@3.29.1": true,
+    "esbuild@0.16.17": true,
+    "puppeteer@1.13.0": true,
+    "phantomjs-prebuilt@2.1.16": true,
+    "protobufjs@7.6.6": true,
+    "@firebase/util@1.15.3": true,
+    "@serialport/bindings-cpp@12.0.1": true,
+    "@tensorflow/tfjs-node@4.22.0": true
+  }
 }

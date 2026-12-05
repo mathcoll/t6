@@ -234,7 +234,7 @@ let decrypt = function(resolve, reject) {
 			let iv = Buffer.from(textParts.shift(), "hex");
 			encryptedPayload = textParts.shift();
 	
-			let decipher = crypto.createDecipheriv(algorithm, key, iv);
+			let decipher = nodeCrypto.createDecipheriv(algorithm, key, iv);
 			decipher.setAutoPadding(true);
 			decryptedPayload = decipher.update(encryptedPayload, "base64", encoding || "utf8");// ascii, binary, base64, hex, utf8
 			decryptedPayload += decipher.final(encoding || "utf8");
