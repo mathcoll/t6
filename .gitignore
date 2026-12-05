@@ -64,7 +64,7 @@ decisionrules/node_modules
 /.clinic/
 /.settings/
 /.metadata/
-/tmp/
+tmp
 /TESTING/
 /.cache-require-paths.json
 /jsonapitest-results.json
