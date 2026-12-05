@@ -26,8 +26,7 @@
     "url": "https://github.com/mathcoll/t6/issues"
   },
   "scripts": {
-    "start": "node app.js",
-    "start-debug": "DEBUG=express:* node app.js",
+    "start": "bash -c 'export NVM_DIR=\"${NVM_DIR:-$HOME/.config/nvm}\"; [ -s \"$NVM_DIR/nvm.sh\" ] && . \"$NVM_DIR/nvm.sh\"; nvm exec -- node app.js'",
     "test": "./bin/test.sh",
     "snyk-protect": "snyk protect",
     "prepublish": "npm -v",
