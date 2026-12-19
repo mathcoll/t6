@@ -51,7 +51,6 @@
     "compression": "^1.7.5",
     "connect-timeout": "^1.9.0",
     "cookie-parser": "^1.4.7",
-    "crypto": "^1.0.1",
     "cssstyle": "^4.0.1",
     "d3-node": "^3.0.0",
     "d3node-barchart": "^0.1.1",
