@@ -216,7 +216,7 @@ if( db_type.influxdb === true ) {
 	var dbStringInfluxDB	= `${influxSettings.influxdb.protocol}://${influxSettings.influxdb.host}:${influxSettings.influxdb.port}/${influxSettings.database}`;
 	//dbInfluxDB		= new InfluxDB(dbStringInfluxDB);
 	try {
-		dbInfluxDB = new InfluxDB({ database: influxSettings.database, host: influxSettings.influxdb.host, port: influxSettings.influxdb.port, username: influxSettings.username, password: influxSettings.password});
+	dbInfluxDB = new InfluxDB({ database: influxSettings.database, host: influxSettings.influxdb.host, port: influxSettings.influxdb.port, username: influxSettings.username, password: influxSettings.password});
 	} catch(error) {
 		t6console.error(`Modules InfluxDB error: ${error}`);
 	}

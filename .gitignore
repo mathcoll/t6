@@ -13,6 +13,9 @@ data/*pink.js
 data/*gris.js
 data/*guruplug.js
 data/certificates/*
+data/models/*
+data/audio/*
+data/tmp/*
 
 # Website auths
 public/BingSiteAuth.xml

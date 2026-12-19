@@ -764,7 +764,7 @@ router.delete("/:user_id([0-9a-z\-]+)", expressJwt({secret: jwtsettings.secret, 
 					);
 					db_users.save();
 				} else {
-					users.remove(u);
+			users.remove(u);
 				}
 			} else {
 				removed.dryrun = dryrun;

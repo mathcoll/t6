@@ -880,15 +880,16 @@ router.post("/push/deadsensors", function (req, res) {
 									} else {
 										t6console.debug("Flow can't be found");
 									}
-								});
-							} else {
-								t6console.debug("User can't be found");
+						});
+					} else {
+						t6console.debug("User can't be found");
 								t6events.addAudit("t6App", "AuthAdmin: {post} /notifications/push/deadsensors", "", "", {"status": "404", error_id: "00107"});
 							}
 						});
 					}
 				}
 			});
+			t6events.addAudit("t6App", "AuthAdmin: {post} /notifications/push/deadsensors", "", "", {"status": "202", error_id: "00003"});
 			res.status(202).send(new DeadsensorSerializer(sensors_from_flows).serialize());
 		});
 	} else {
