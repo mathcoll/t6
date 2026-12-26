@@ -14,8 +14,10 @@ data/*gris.js
 data/*guruplug.js
 data/certificates/*
 data/models/*
+data/models/weights/**
 data/audio/*
 data/tmp/*
+**/*.conf
 
 # Website auths
 public/BingSiteAuth.xml
