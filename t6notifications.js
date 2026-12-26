@@ -1,9 +1,13 @@
 "use strict";
 var t6notifications = module.exports = {};
 if (firebase.admin.serviceAccountFile) {
+	// firebaseAdmin.initializeApp({
+	// 	credential: firebaseAdmin.credential.cert(serviceAccount),
+	// 	databaseURL: "https://t6-app.firebaseio.com"
+	// });
 	var serviceAccount = require(firebase.admin.serviceAccountFile);
 	firebaseAdmin.initializeApp({
-		credential: firebaseAdmin.credential.cert(serviceAccount),
+		credential: firebaseAdmin.cert(serviceAccount),
 		databaseURL: "https://t6-app.firebaseio.com"
 	});
 	t6notifications.sendPush = (meta, payload) => new Promise((resolve, reject) => {

@@ -11,7 +11,8 @@ global.fs				= require("fs");
 global.path				= require("path");
 global.session			= require("express-session");
 global.FileStore		= require("session-file-store")(session);
-global.firebaseAdmin	= require("firebase-admin");
+// global.firebaseAdmin	= require("firebase-admin");
+global.firebaseAdmin	 = require('firebase-admin/app');
 
 global.annotate = function(user_id, from_ts, to_ts, flow_id, category_id, rule_id=null) {
 	annotations	= db_classifications.getCollection("annotations");
